@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_ace3c4a6267506f1b229090335c89032 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdn.jsdelivr.net/npm/leaflet-ant-path@1.1.2/dist/leaflet-ant-path.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-minimap/3.6.1/Control.MiniMap.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet-minimap/3.6.1/Control.MiniMap.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.css"/>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.2/leaflet.draw.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.2/leaflet.draw.css"/>
+    <script src="https://cdn.jsdelivr.net/gh/ljagis/leaflet-measure@2.1.7/dist/leaflet-measure.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ljagis/leaflet-measure@2.1.7/dist/leaflet-measure.min.css"/>
+</head>
+<body>
+    
+    
+    <style>
+        .leaflet-popup-content-wrapper {
+            border-radius: 10px;
+            box-shadow: 0 3px 14px rgba(0,0,0,0.4);
+        }
+        .leaflet-popup-content {
+            margin: 10px;
+        }
+        .leaflet-control-layers {
+            border-radius: 10px;
+        }
+        .leaflet-control-zoom {
+            border-radius: 10px;
+        }
+    </style>
+    
+    
+    <div style="position: fixed; 
+                bottom: 50px; 
+                left: 50px; 
+                width: 280px; 
+                background-color: rgba(255, 255, 255, 0.95);
+                box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+                border-radius: 15px;
+                padding: 15px;
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+                z-index: 1000;">
+        
+        <h4 style="margin: 0 0 15px 0; color: #2E86AB; font-size: 20px; font-weight: 600;">
+            🗺️ Epic Road Trip 2026
+        </h4>
+        
+        <div style="display: grid; grid-template-columns: 30px 1fr; gap: 8px; margin-bottom: 15px;">
+            <span style="color: #FF4444; font-size: 20px;">●</span>
+            <span>Start/End Point</span>
+            <span style="color: #4444FF; font-size: 20px;">●</span>
+            <span>Hotel Night</span>
+            <span style="color: #44FF44; font-size: 20px;">●</span>
+            <span>Camping Night</span>
+            <span style="color: #FFA500; font-size: 20px;">●</span>
+            <span>Day Visit/Scenic Stop</span>
+        </div>
+        
+        <hr style="margin: 15px 0; border: none; border-top: 2px solid #eee;">
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; text-align: center;">
+            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+                        color: white; padding: 10px; border-radius: 8px;">
+                <div style="font-size: 24px; font-weight: bold;">72</div>
+                <div style="font-size: 12px;">Hours Driving</div>
+            </div>
+            <div style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); 
+                        color: white; padding: 10px; border-radius: 8px;">
+                <div style="font-size: 24px; font-weight: bold;">19</div>
+                <div style="font-size: 12px;">Nights Total</div>
+            </div>
+            <div style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); 
+                        color: white; padding: 10px; border-radius: 8px;">
+                <div style="font-size: 24px; font-weight: bold;">7</div>
+                <div style="font-size: 12px;">National Parks</div>
+            </div>
+            <div style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); 
+                        color: white; padding: 10px; border-radius: 8px;">
+                <div style="font-size: 24px; font-weight: bold;">17</div>
+                <div style="font-size: 12px;">Total Stops</div>
+            </div>
+        </div>
+        
+        <div style="margin-top: 15px; padding: 10px; background: #f8f9fa; border-radius: 8px; text-align: center;">
+            <small style="color: #666;">Click markers for details • Scroll to zoom</small>
+        </div>
+    </div>
+    
+    
+            <div class="folium-map" id="map_ace3c4a6267506f1b229090335c89032" ></div>
+        
+    
+            
+            <style>
+                #export {
+                    position: absolute;
+                    top: 5px;
+                    right: 10px;
+                    z-index: 999;
+                    background: white;
+                    color: black;
+                    padding: 6px;
+                    border-radius: 4px;
+                    font-family: 'Helvetica Neue';
+                    cursor: pointer;
+                    font-size: 12px;
+                    text-decoration: none;
+                    top: 90px;
+                }
+            </style>
+            <a href='#' id='export'>Export</a>
+            
+        
+</body>
+<script>
+    
+    
+            var map_ace3c4a6267506f1b229090335c89032 = L.map(
+                "map_ace3c4a6267506f1b229090335c89032",
+                {
+                    center: [45.0136, -102.58892941176471],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 5,
+  "zoomControl": true,
+  "preferCanvas": true,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_65d3e0c1bc2947e098c65d6e67dbbc50 = L.tileLayer(
+                "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "OpenStreetMap",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_65d3e0c1bc2947e098c65d6e67dbbc50.addTo(map_ace3c4a6267506f1b229090335c89032);
+        
+    
+            var tile_layer_da9ade6c56f4693a2e363b879ab4a222 = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Esri",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_da9ade6c56f4693a2e363b879ab4a222.addTo(map_ace3c4a6267506f1b229090335c89032);
+        
+    
+            var feature_group_a3363c87ef235953510e6869bc8d13c6 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var poly_line_0dfb5d390615a7372ae3d776788984fe = L.polyline(
+                [[42.3086, -83.4821], [42.5, -86.0], [43.0, -89.0], [43.5, -92.0], [44.0099, -96.3162], [43.5446, -96.7311], [43.7, -99.0], [43.8, -101.0], [43.8554, -102.3397], [43.8, -103.0], [43.8791, -103.4591], [43.75, -103.47], [43.5724, -103.4831], [43.65, -103.65], [43.7305, -103.8291], [44.2911, -105.5022], [44.5, -106.5], [44.8, -107.5], [45.0678, -108.2712], [45.0, -109.0], [44.7, -109.8], [44.428, -110.5885], [43.7904, -110.6818], [44.5, -111.0], [46.0, -112.0], [47.5, -113.0], [48.7596, -113.787], [49.0, -114.0], [50.0, -115.0], [51.1784, -115.5708], [50.0, -114.0], [49.0, -112.0], [48.55, -109.6841], [48.0, -108.0], [47.5, -105.5], [46.979, -103.5387], [46.5, -100.0], [45.5, -96.0], [44.9778, -93.265], [44.5, -90.0], [43.5, -87.0], [42.8, -85.0], [42.3086, -83.4821]],
+                {"bubblingMouseEvents": true, "color": "#2E86AB", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#2E86AB", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 2, "stroke": true, "weight": 4}
+            ).addTo(feature_group_a3363c87ef235953510e6869bc8d13c6);
+        
+    
+        var popup_5a51668f770754608e54dc9209674afe = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_667584845ccc74c3040c4fbb09354f6b = $(`<div id="html_667584845ccc74c3040c4fbb09354f6b" style="width: 100.0%; height: 100.0%;">Epic Road Trip Route - 72 hours of driving!</div>`)[0];
+                popup_5a51668f770754608e54dc9209674afe.setContent(html_667584845ccc74c3040c4fbb09354f6b);
+            
+        
+
+        poly_line_0dfb5d390615a7372ae3d776788984fe.bindPopup(popup_5a51668f770754608e54dc9209674afe)
+        ;
+
+        
+    
+    
+            ant_path_e8f038d2c9406ac3eac8a427ec54882b = L.polyline.antPath(
+              [[42.3086, -83.4821], [42.5, -86.0], [43.0, -89.0], [43.5, -92.0], [44.0099, -96.3162], [43.5446, -96.7311], [43.7, -99.0], [43.8, -101.0], [43.8554, -102.3397], [43.8, -103.0], [43.8791, -103.4591], [43.75, -103.47], [43.5724, -103.4831], [43.65, -103.65], [43.7305, -103.8291], [44.2911, -105.5022], [44.5, -106.5], [44.8, -107.5], [45.0678, -108.2712], [45.0, -109.0], [44.7, -109.8], [44.428, -110.5885], [43.7904, -110.6818], [44.5, -111.0], [46.0, -112.0], [47.5, -113.0], [48.7596, -113.787], [49.0, -114.0], [50.0, -115.0], [51.1784, -115.5708], [50.0, -114.0], [49.0, -112.0], [48.55, -109.6841], [48.0, -108.0], [47.5, -105.5], [46.979, -103.5387], [46.5, -100.0], [45.5, -96.0], [44.9778, -93.265], [44.5, -90.0], [43.5, -87.0], [42.8, -85.0], [42.3086, -83.4821]],
+              {
+  "stroke": true,
+  "color": "#FF6B6B",
+  "weight": 3,
+  "opacity": 0.7,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+30,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#FF6B6B",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 1000,
+  "pulseColor": "#FFE66D",
+}
+        ).addTo(feature_group_a3363c87ef235953510e6869bc8d13c6);
+        
+    
+            var circle_marker_ebe63b70b3fa98653e45cd9941e6327a = L.circleMarker(
+                [42.3086, -83.4821],
+                {"bubblingMouseEvents": true, "color": "#FF4444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FF4444", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.4, "radius": 15, "stroke": true, "weight": 2}
+            ).addTo(feature_group_a3363c87ef235953510e6869bc8d13c6);
+        
+    
+            var circle_marker_425c4e29702104df774ef4d7d6f74b19 = L.circleMarker(
+                [44.0099, -96.3162],
+                {"bubblingMouseEvents": true, "color": "#FFA500", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FFA500", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.4, "radius": 15, "stroke": true, "weight": 2}
+            ).addTo(feature_group_a3363c87ef235953510e6869bc8d13c6);
+        
+    
+            var circle_marker_2ef42a64cc088070298c48e0521d8aa3 = L.circleMarker(
+                [43.5446, -96.7311],
+                {"bubblingMouseEvents": true, "color": "#4444FF", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4444FF", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.4, "radius": 15, "stroke": true, "weight": 2}
+            ).addTo(feature_group_a3363c87ef235953510e6869bc8d13c6);
+        
+    
+            var circle_marker_0ed87ceaa1016f730fd3e9bade4266da = L.circleMarker(
+                [43.8554, -102.3397],
+                {"bubblingMouseEvents": true, "color": "#44FF44", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#44FF44", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.4, "radius": 15, "stroke": true, "weight": 2}
+            ).addTo(feature_group_a3363c87ef235953510e6869bc8d13c6);
+        
+    
+            var circle_marker_fc5a781d482cb2065b94befaf7643fcf = L.circleMarker(
+                [43.8791, -103.4591],
+                {"bubblingMouseEvents": true, "color": "#FFA500", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FFA500", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.4, "radius": 15, "stroke": true, "weight": 2}
+            ).addTo(feature_group_a3363c87ef235953510e6869bc8d13c6);
+        
+    
+            var circle_marker_88a22e3ef0c07e5a45b91b3eccdd269f = L.circleMarker(
+                [43.5724, -103.4831],
+                {"bubblingMouseEvents": true, "color": "#FFA500", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FFA500", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.4, "radius": 15, "stroke": true, "weight": 2}
+            ).addTo(feature_group_a3363c87ef235953510e6869bc8d13c6);
+        
+    
+            var circle_marker_7b6f2decf4a4fa7eaddbb7d8a9cf19e4 = L.circleMarker(
+                [43.7305, -103.8291],
+                {"bubblingMouseEvents": true, "color": "#FFA500", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FFA500", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.4, "radius": 15, "stroke": true, "weight": 2}
+            ).addTo(feature_group_a3363c87ef235953510e6869bc8d13c6);
+        
+    
+            var circle_marker_7b76b53fd90ad3a2b9a4147cbe828e84 = L.circleMarker(
+                [44.2911, -105.5022],
+                {"bubblingMouseEvents": true, "color": "#4444FF", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4444FF", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.4, "radius": 15, "stroke": true, "weight": 2}
+            ).addTo(feature_group_a3363c87ef235953510e6869bc8d13c6);
+        
+    
+            var circle_marker_f5d790f8cf65361bd09ab13862d4d051 = L.circleMarker(
+                [45.0678, -108.2712],
+                {"bubblingMouseEvents": true, "color": "#44FF44", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#44FF44", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.4, "radius": 15, "stroke": true, "weight": 2}
+            ).addTo(feature_group_a3363c87ef235953510e6869bc8d13c6);
+        
+    
+            var circle_marker_bfb52799a164a8ea2f979005c0d126ad = L.circleMarker(
+                [44.428, -110.5885],
+                {"bubblingMouseEvents": true, "color": "#44FF44", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#44FF44", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.4, "radius": 15, "stroke": true, "weight": 2}
+            ).addTo(feature_group_a3363c87ef235953510e6869bc8d13c6);
+        
+    
+            var circle_marker_3363a4ae9bf54536bc417a2bc2cfa0e3 = L.circleMarker(
+                [43.7904, -110.6818],
+                {"bubblingMouseEvents": true, "color": "#44FF44", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#44FF44", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.4, "radius": 15, "stroke": true, "weight": 2}
+            ).addTo(feature_group_a3363c87ef235953510e6869bc8d13c6);
+        
+    
+            var circle_marker_3ed208aa0d430e00a3e2fce08823cea0 = L.circleMarker(
+                [48.7596, -113.787],
+                {"bubblingMouseEvents": true, "color": "#44FF44", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#44FF44", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.4, "radius": 15, "stroke": true, "weight": 2}
+            ).addTo(feature_group_a3363c87ef235953510e6869bc8d13c6);
+        
+    
+            var circle_marker_998efcf20450be992c8239b2d53bd945 = L.circleMarker(
+                [51.1784, -115.5708],
+                {"bubblingMouseEvents": true, "color": "#44FF44", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#44FF44", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.4, "radius": 15, "stroke": true, "weight": 2}
+            ).addTo(feature_group_a3363c87ef235953510e6869bc8d13c6);
+        
+    
+            var circle_marker_2ee8cf6671f6de0724f3082a5401f5ed = L.circleMarker(
+                [48.55, -109.6841],
+                {"bubblingMouseEvents": true, "color": "#4444FF", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4444FF", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.4, "radius": 15, "stroke": true, "weight": 2}
+            ).addTo(feature_group_a3363c87ef235953510e6869bc8d13c6);
+        
+    
+            var circle_marker_3c53fdce7ee32f07808ee43a90fa123c = L.circleMarker(
+                [46.979, -103.5387],
+                {"bubblingMouseEvents": true, "color": "#44FF44", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#44FF44", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.4, "radius": 15, "stroke": true, "weight": 2}
+            ).addTo(feature_group_a3363c87ef235953510e6869bc8d13c6);
+        
+    
+            var circle_marker_8d8a54ab6e65aff3c4c47a37fd14be49 = L.circleMarker(
+                [44.9778, -93.265],
+                {"bubblingMouseEvents": true, "color": "#4444FF", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4444FF", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.4, "radius": 15, "stroke": true, "weight": 2}
+            ).addTo(feature_group_a3363c87ef235953510e6869bc8d13c6);
+        
+    
+            var circle_marker_6830480d72e5a0fd3a731d01b16a40f5 = L.circleMarker(
+                [42.3086, -83.4821],
+                {"bubblingMouseEvents": true, "color": "#990000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#990000", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.4, "radius": 15, "stroke": true, "weight": 2}
+            ).addTo(feature_group_a3363c87ef235953510e6869bc8d13c6);
+        
+    
+            var circle_81a00298a37966f5914735ddef15bc6d = L.circle(
+                [43.8554, -102.3397],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.05, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.3, "radius": 50000, "stroke": true, "weight": 1}
+            ).addTo(feature_group_a3363c87ef235953510e6869bc8d13c6);
+        
+    
+        var popup_eca4f778b5ac5fc4d713b646713c8175 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_335896a7e8d34b17d37548d2ef7bce8b = $(`<div id="html_335896a7e8d34b17d37548d2ef7bce8b" style="width: 100.0%; height: 100.0%;">Badlands NP, SD - 50km radius</div>`)[0];
+                popup_eca4f778b5ac5fc4d713b646713c8175.setContent(html_335896a7e8d34b17d37548d2ef7bce8b);
+            
+        
+
+        circle_81a00298a37966f5914735ddef15bc6d.bindPopup(popup_eca4f778b5ac5fc4d713b646713c8175)
+        ;
+
+        
+    
+    
+            var circle_92c9bcf72d58aafe111a371d09ae17bc = L.circle(
+                [44.428, -110.5885],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.05, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.3, "radius": 50000, "stroke": true, "weight": 1}
+            ).addTo(feature_group_a3363c87ef235953510e6869bc8d13c6);
+        
+    
+        var popup_13f7d687de038edaac51440ba8af4258 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f9bbc455fa33b7e7f18d1642ca798910 = $(`<div id="html_f9bbc455fa33b7e7f18d1642ca798910" style="width: 100.0%; height: 100.0%;">Yellowstone NP, WY - 50km radius</div>`)[0];
+                popup_13f7d687de038edaac51440ba8af4258.setContent(html_f9bbc455fa33b7e7f18d1642ca798910);
+            
+        
+
+        circle_92c9bcf72d58aafe111a371d09ae17bc.bindPopup(popup_13f7d687de038edaac51440ba8af4258)
+        ;
+
+        
+    
+    
+            var circle_6d25ee1e3ab9e395f51fe5a8683b39e7 = L.circle(
+                [43.7904, -110.6818],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.05, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.3, "radius": 50000, "stroke": true, "weight": 1}
+            ).addTo(feature_group_a3363c87ef235953510e6869bc8d13c6);
+        
+    
+        var popup_7e8c3e15d1e8179db1c0b7d430c26649 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b84b67141831fb7844ab93cb6c9dd25d = $(`<div id="html_b84b67141831fb7844ab93cb6c9dd25d" style="width: 100.0%; height: 100.0%;">Grand Teton NP, WY - 50km radius</div>`)[0];
+                popup_7e8c3e15d1e8179db1c0b7d430c26649.setContent(html_b84b67141831fb7844ab93cb6c9dd25d);
+            
+        
+
+        circle_6d25ee1e3ab9e395f51fe5a8683b39e7.bindPopup(popup_7e8c3e15d1e8179db1c0b7d430c26649)
+        ;
+
+        
+    
+    
+            var circle_75861519bdad39189de6ea9f33279235 = L.circle(
+                [48.7596, -113.787],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.05, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.3, "radius": 50000, "stroke": true, "weight": 1}
+            ).addTo(feature_group_a3363c87ef235953510e6869bc8d13c6);
+        
+    
+        var popup_4eeb5a349e92c3cc2b155b9477cb07ee = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_94743c2fc8959315c6121273e36071ee = $(`<div id="html_94743c2fc8959315c6121273e36071ee" style="width: 100.0%; height: 100.0%;">Glacier NP, MT - 50km radius</div>`)[0];
+                popup_4eeb5a349e92c3cc2b155b9477cb07ee.setContent(html_94743c2fc8959315c6121273e36071ee);
+            
+        
+
+        circle_75861519bdad39189de6ea9f33279235.bindPopup(popup_4eeb5a349e92c3cc2b155b9477cb07ee)
+        ;
+
+        
+    
+    
+            var circle_68c92bc3552cde1fc72294cef142eb2a = L.circle(
+                [51.1784, -115.5708],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.05, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.3, "radius": 50000, "stroke": true, "weight": 1}
+            ).addTo(feature_group_a3363c87ef235953510e6869bc8d13c6);
+        
+    
+        var popup_c468b24527135bde09eeb5b8ae08dc23 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b200763866b455ee114eb9d3e755e3a2 = $(`<div id="html_b200763866b455ee114eb9d3e755e3a2" style="width: 100.0%; height: 100.0%;">Banff, Alberta - 50km radius</div>`)[0];
+                popup_c468b24527135bde09eeb5b8ae08dc23.setContent(html_b200763866b455ee114eb9d3e755e3a2);
+            
+        
+
+        circle_68c92bc3552cde1fc72294cef142eb2a.bindPopup(popup_c468b24527135bde09eeb5b8ae08dc23)
+        ;
+
+        
+    
+    
+            var circle_8c793e5aa6726a2d11e4e5ed00032937 = L.circle(
+                [46.979, -103.5387],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.05, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.3, "radius": 50000, "stroke": true, "weight": 1}
+            ).addTo(feature_group_a3363c87ef235953510e6869bc8d13c6);
+        
+    
+        var popup_04334d6f68d39a54b88eca6fc919212b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_79e0e54a5b125763ffdbcd8e424f3bd4 = $(`<div id="html_79e0e54a5b125763ffdbcd8e424f3bd4" style="width: 100.0%; height: 100.0%;">Teddy Roosevelt NP, ND - 50km radius</div>`)[0];
+                popup_04334d6f68d39a54b88eca6fc919212b.setContent(html_79e0e54a5b125763ffdbcd8e424f3bd4);
+            
+        
+
+        circle_8c793e5aa6726a2d11e4e5ed00032937.bindPopup(popup_04334d6f68d39a54b88eca6fc919212b)
+        ;
+
+        
+    
+    
+            feature_group_a3363c87ef235953510e6869bc8d13c6.addTo(map_ace3c4a6267506f1b229090335c89032);
+        
+    
+            var feature_group_c4169f11e2c0f4aef7e0c52866c35687 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_7db49d3f2e0eee4a8d42b0dff5d646ff = L.marker(
+                [42.3086, -83.4821],
+                {
+}
+            ).addTo(feature_group_c4169f11e2c0f4aef7e0c52866c35687);
+        
+    
+            var icon_7441b2d5627cd5e1f37d4b146dbe304b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_81c2672bbf55eecedf8fc8603ac05846 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_59a085f98b2e4ed489627fe625814a73 = $(`<div id="html_59a085f98b2e4ed489627fe625814a73" style="width: 100.0%; height: 100.0%;">         <div style='font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; width: 280px;'>             <div style='background: linear-gradient(135deg, #FF444422 0%, #FF444444 100%);                          padding: 15px; margin: -10px -10px 10px -10px; border-radius: 5px 5px 0 0;'>                 <h3 style='color: #FF4444; margin: 0; font-size: 18px;'>                     <i class='fa fa-home'></i> Canton, MI                 </h3>             </div>             <div style='padding: 0 5px;'>                 <p style='margin: 5px 0;'><b>📅 Day 1:</b> Start</p>                 <p style='margin: 5px 0;'><b>🏨 Nights:</b> Day visit</p>                                               </div>         </div>         </div>`)[0];
+                popup_81c2672bbf55eecedf8fc8603ac05846.setContent(html_59a085f98b2e4ed489627fe625814a73);
+            
+        
+
+        marker_7db49d3f2e0eee4a8d42b0dff5d646ff.bindPopup(popup_81c2672bbf55eecedf8fc8603ac05846)
+        ;
+
+        
+    
+    
+            marker_7db49d3f2e0eee4a8d42b0dff5d646ff.bindTooltip(
+                `<div>
+                     <b>Canton, MI</b><br>Day 1: Start
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_7db49d3f2e0eee4a8d42b0dff5d646ff.setIcon(icon_7441b2d5627cd5e1f37d4b146dbe304b);
+            
+    
+            var marker_1df4325011d9c82e4a4107dfdc00bf7a = L.marker(
+                [44.0099, -96.3162],
+                {
+}
+            ).addTo(feature_group_c4169f11e2c0f4aef7e0c52866c35687);
+        
+    
+            var icon_47443d076cb79338dad8241311065486 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "camera",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_2e99ba915d8b36d47a690c7490747ded = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_c8d1282befc988064e1526e5a2392bff = $(`<div id="html_c8d1282befc988064e1526e5a2392bff" style="width: 100.0%; height: 100.0%;">         <div style='font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; width: 280px;'>             <div style='background: linear-gradient(135deg, #FFA50022 0%, #FFA50044 100%);                          padding: 15px; margin: -10px -10px 10px -10px; border-radius: 5px 5px 0 0;'>                 <h3 style='color: #FFA500; margin: 0; font-size: 18px;'>                     <i class='fa fa-camera'></i> Pipestone, MN                 </h3>             </div>             <div style='padding: 0 5px;'>                 <p style='margin: 5px 0;'><b>📅 Day 2:</b> 13-May</p>                 <p style='margin: 5px 0;'><b>🏨 Nights:</b> Day visit</p>                 <p style='margin: 5px 0; color: #2E86AB;'><b>🚗 Drive from previous:</b> 12.0 hours</p>                              </div>         </div>         </div>`)[0];
+                popup_2e99ba915d8b36d47a690c7490747ded.setContent(html_c8d1282befc988064e1526e5a2392bff);
+            
+        
+
+        marker_1df4325011d9c82e4a4107dfdc00bf7a.bindPopup(popup_2e99ba915d8b36d47a690c7490747ded)
+        ;
+
+        
+    
+    
+            marker_1df4325011d9c82e4a4107dfdc00bf7a.bindTooltip(
+                `<div>
+                     <b>Pipestone, MN</b><br>Day 2: 13-May
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_1df4325011d9c82e4a4107dfdc00bf7a.setIcon(icon_47443d076cb79338dad8241311065486);
+            
+    
+            var marker_400de75ffc35e30c5567c34e240c8921 = L.marker(
+                [43.5446, -96.7311],
+                {
+}
+            ).addTo(feature_group_c4169f11e2c0f4aef7e0c52866c35687);
+        
+    
+            var icon_34784bcc66a4ff96333396f4b8ad7b5f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "bed",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ee29ab275feaf710ab4e29288e833b86 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_b2579d5dc8d35cbf24720921180dc518 = $(`<div id="html_b2579d5dc8d35cbf24720921180dc518" style="width: 100.0%; height: 100.0%;">         <div style='font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; width: 280px;'>             <div style='background: linear-gradient(135deg, #4444FF22 0%, #4444FF44 100%);                          padding: 15px; margin: -10px -10px 10px -10px; border-radius: 5px 5px 0 0;'>                 <h3 style='color: #4444FF; margin: 0; font-size: 18px;'>                     <i class='fa fa-bed'></i> Sioux Falls, SD                 </h3>             </div>             <div style='padding: 0 5px;'>                 <p style='margin: 5px 0;'><b>📅 Day 3:</b> 13-May</p>                 <p style='margin: 5px 0;'><b>🏨 Nights:</b> 1</p>                 <p style='margin: 5px 0; color: #2E86AB;'><b>🚗 Drive from previous:</b> 1.0 hours</p>                              </div>         </div>         </div>`)[0];
+                popup_ee29ab275feaf710ab4e29288e833b86.setContent(html_b2579d5dc8d35cbf24720921180dc518);
+            
+        
+
+        marker_400de75ffc35e30c5567c34e240c8921.bindPopup(popup_ee29ab275feaf710ab4e29288e833b86)
+        ;
+
+        
+    
+    
+            marker_400de75ffc35e30c5567c34e240c8921.bindTooltip(
+                `<div>
+                     <b>Sioux Falls, SD</b><br>Day 3: 13-May
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_400de75ffc35e30c5567c34e240c8921.setIcon(icon_34784bcc66a4ff96333396f4b8ad7b5f);
+            
+    
+            var marker_7f022edcbf4efcbc356d20b396bd57c8 = L.marker(
+                [43.8554, -102.3397],
+                {
+}
+            ).addTo(feature_group_c4169f11e2c0f4aef7e0c52866c35687);
+        
+    
+            var icon_1b7289b2044f45bdc4af2861ff69f20d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "campground",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_69e741ff94766fb556684b63edc4a73f = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_2869a43e956dfc73f4eee0962589148b = $(`<div id="html_2869a43e956dfc73f4eee0962589148b" style="width: 100.0%; height: 100.0%;">         <div style='font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; width: 280px;'>             <div style='background: linear-gradient(135deg, #44FF4422 0%, #44FF4444 100%);                          padding: 15px; margin: -10px -10px 10px -10px; border-radius: 5px 5px 0 0;'>                 <h3 style='color: #44FF44; margin: 0; font-size: 18px;'>                     <i class='fa fa-campground'></i> Badlands NP, SD                 </h3>             </div>             <div style='padding: 0 5px;'>                 <p style='margin: 5px 0;'><b>📅 Day 4:</b> 14-May</p>                 <p style='margin: 5px 0;'><b>🏨 Nights:</b> 2</p>                 <p style='margin: 5px 0; color: #2E86AB;'><b>🚗 Drive from previous:</b> 4.0 hours</p>                 <p style='margin: 5px 0; font-size: 0.9em;'><b>📝 Notes:</b> Buffalo gap, free. FCFS</p>             </div>         </div>         </div>`)[0];
+                popup_69e741ff94766fb556684b63edc4a73f.setContent(html_2869a43e956dfc73f4eee0962589148b);
+            
+        
+
+        marker_7f022edcbf4efcbc356d20b396bd57c8.bindPopup(popup_69e741ff94766fb556684b63edc4a73f)
+        ;
+
+        
+    
+    
+            marker_7f022edcbf4efcbc356d20b396bd57c8.bindTooltip(
+                `<div>
+                     <b>Badlands NP, SD</b><br>Day 4: 14-May
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_7f022edcbf4efcbc356d20b396bd57c8.setIcon(icon_1b7289b2044f45bdc4af2861ff69f20d);
+            
+    
+            var marker_89f33fce9551688e30db9c895e5b3044 = L.marker(
+                [43.8791, -103.4591],
+                {
+}
+            ).addTo(feature_group_c4169f11e2c0f4aef7e0c52866c35687);
+        
+    
+            var icon_ab501958e6d6e3e6e46ce139b4a56056 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "camera",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e41e7061a0d99d4548155b1d68e9e1b1 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_3ec0bb6b03fe2788493043e7be767670 = $(`<div id="html_3ec0bb6b03fe2788493043e7be767670" style="width: 100.0%; height: 100.0%;">         <div style='font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; width: 280px;'>             <div style='background: linear-gradient(135deg, #FFA50022 0%, #FFA50044 100%);                          padding: 15px; margin: -10px -10px 10px -10px; border-radius: 5px 5px 0 0;'>                 <h3 style='color: #FFA500; margin: 0; font-size: 18px;'>                     <i class='fa fa-camera'></i> Mt. Rushmore, SD                 </h3>             </div>             <div style='padding: 0 5px;'>                 <p style='margin: 5px 0;'><b>📅 Day 5:</b> Day Trip</p>                 <p style='margin: 5px 0;'><b>🏨 Nights:</b> Day visit</p>                 <p style='margin: 5px 0; color: #2E86AB;'><b>🚗 Drive from previous:</b> 1.5 hours</p>                              </div>         </div>         </div>`)[0];
+                popup_e41e7061a0d99d4548155b1d68e9e1b1.setContent(html_3ec0bb6b03fe2788493043e7be767670);
+            
+        
+
+        marker_89f33fce9551688e30db9c895e5b3044.bindPopup(popup_e41e7061a0d99d4548155b1d68e9e1b1)
+        ;
+
+        
+    
+    
+            marker_89f33fce9551688e30db9c895e5b3044.bindTooltip(
+                `<div>
+                     <b>Mt. Rushmore, SD</b><br>Day 5: Day Trip
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_89f33fce9551688e30db9c895e5b3044.setIcon(icon_ab501958e6d6e3e6e46ce139b4a56056);
+            
+    
+            var marker_2a5992d1d3b824c2e97c1b99ea1331d2 = L.marker(
+                [43.5724, -103.4831],
+                {
+}
+            ).addTo(feature_group_c4169f11e2c0f4aef7e0c52866c35687);
+        
+    
+            var icon_cbdcc5e40a8ee8526d8cc627a4a84ebc = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "camera",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3b4e629d961a27209b1ea3a741694291 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_f57c349facc4c56ff6caba431b433b29 = $(`<div id="html_f57c349facc4c56ff6caba431b433b29" style="width: 100.0%; height: 100.0%;">         <div style='font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; width: 280px;'>             <div style='background: linear-gradient(135deg, #FFA50022 0%, #FFA50044 100%);                          padding: 15px; margin: -10px -10px 10px -10px; border-radius: 5px 5px 0 0;'>                 <h3 style='color: #FFA500; margin: 0; font-size: 18px;'>                     <i class='fa fa-camera'></i> Wind Cave NP, SD                 </h3>             </div>             <div style='padding: 0 5px;'>                 <p style='margin: 5px 0;'><b>📅 Day 6:</b> Day Trip</p>                 <p style='margin: 5px 0;'><b>🏨 Nights:</b> Day visit</p>                 <p style='margin: 5px 0; color: #2E86AB;'><b>🚗 Drive from previous:</b> 1.0 hours</p>                              </div>         </div>         </div>`)[0];
+                popup_3b4e629d961a27209b1ea3a741694291.setContent(html_f57c349facc4c56ff6caba431b433b29);
+            
+        
+
+        marker_2a5992d1d3b824c2e97c1b99ea1331d2.bindPopup(popup_3b4e629d961a27209b1ea3a741694291)
+        ;
+
+        
+    
+    
+            marker_2a5992d1d3b824c2e97c1b99ea1331d2.bindTooltip(
+                `<div>
+                     <b>Wind Cave NP, SD</b><br>Day 6: Day Trip
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_2a5992d1d3b824c2e97c1b99ea1331d2.setIcon(icon_cbdcc5e40a8ee8526d8cc627a4a84ebc);
+            
+    
+            var marker_b8ada40bc03600d1e5fa3fcff125a60b = L.marker(
+                [43.7305, -103.8291],
+                {
+}
+            ).addTo(feature_group_c4169f11e2c0f4aef7e0c52866c35687);
+        
+    
+            var icon_de3e4496a71eb365f2f5a98e4e403aa8 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "camera",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_2e8a0a7668f6eff4f09cd0bef134f562 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_25b1a3af27aaef37fdbc3453d8bbacb4 = $(`<div id="html_25b1a3af27aaef37fdbc3453d8bbacb4" style="width: 100.0%; height: 100.0%;">         <div style='font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; width: 280px;'>             <div style='background: linear-gradient(135deg, #FFA50022 0%, #FFA50044 100%);                          padding: 15px; margin: -10px -10px 10px -10px; border-radius: 5px 5px 0 0;'>                 <h3 style='color: #FFA500; margin: 0; font-size: 18px;'>                     <i class='fa fa-camera'></i> Jewel Cave, SD                 </h3>             </div>             <div style='padding: 0 5px;'>                 <p style='margin: 5px 0;'><b>📅 Day 7:</b> Day Trip</p>                 <p style='margin: 5px 0;'><b>🏨 Nights:</b> Day visit</p>                 <p style='margin: 5px 0; color: #2E86AB;'><b>🚗 Drive from previous:</b> 0.5 hours</p>                              </div>         </div>         </div>`)[0];
+                popup_2e8a0a7668f6eff4f09cd0bef134f562.setContent(html_25b1a3af27aaef37fdbc3453d8bbacb4);
+            
+        
+
+        marker_b8ada40bc03600d1e5fa3fcff125a60b.bindPopup(popup_2e8a0a7668f6eff4f09cd0bef134f562)
+        ;
+
+        
+    
+    
+            marker_b8ada40bc03600d1e5fa3fcff125a60b.bindTooltip(
+                `<div>
+                     <b>Jewel Cave, SD</b><br>Day 7: Day Trip
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_b8ada40bc03600d1e5fa3fcff125a60b.setIcon(icon_de3e4496a71eb365f2f5a98e4e403aa8);
+            
+    
+            var marker_1d604ce72cd8a364cf2087d899cf4af6 = L.marker(
+                [44.2911, -105.5022],
+                {
+}
+            ).addTo(feature_group_c4169f11e2c0f4aef7e0c52866c35687);
+        
+    
+            var icon_dc710554078aa4a6ab4eb549329a86b3 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "bed",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_656a3a9b14fcfa2ee430338f5d9ac9d5 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_2af7c4f17ed97ff47ce9fbf8dde04a1a = $(`<div id="html_2af7c4f17ed97ff47ce9fbf8dde04a1a" style="width: 100.0%; height: 100.0%;">         <div style='font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; width: 280px;'>             <div style='background: linear-gradient(135deg, #4444FF22 0%, #4444FF44 100%);                          padding: 15px; margin: -10px -10px 10px -10px; border-radius: 5px 5px 0 0;'>                 <h3 style='color: #4444FF; margin: 0; font-size: 18px;'>                     <i class='fa fa-bed'></i> Gillette, WY                 </h3>             </div>             <div style='padding: 0 5px;'>                 <p style='margin: 5px 0;'><b>📅 Day 8:</b> 16-May</p>                 <p style='margin: 5px 0;'><b>🏨 Nights:</b> 1</p>                 <p style='margin: 5px 0; color: #2E86AB;'><b>🚗 Drive from previous:</b> 1.5 hours</p>                              </div>         </div>         </div>`)[0];
+                popup_656a3a9b14fcfa2ee430338f5d9ac9d5.setContent(html_2af7c4f17ed97ff47ce9fbf8dde04a1a);
+            
+        
+
+        marker_1d604ce72cd8a364cf2087d899cf4af6.bindPopup(popup_656a3a9b14fcfa2ee430338f5d9ac9d5)
+        ;
+
+        
+    
+    
+            marker_1d604ce72cd8a364cf2087d899cf4af6.bindTooltip(
+                `<div>
+                     <b>Gillette, WY</b><br>Day 8: 16-May
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_1d604ce72cd8a364cf2087d899cf4af6.setIcon(icon_dc710554078aa4a6ab4eb549329a86b3);
+            
+    
+            var marker_c5dc1d9e8959198eca7af4497d2bce47 = L.marker(
+                [45.0678, -108.2712],
+                {
+}
+            ).addTo(feature_group_c4169f11e2c0f4aef7e0c52866c35687);
+        
+    
+            var icon_71603c7ae104d3498d547135e3590811 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "campground",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b3d754f94cf721f5ede9d682f574d897 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_2f256b9ca877017ac5461549db199ff7 = $(`<div id="html_2f256b9ca877017ac5461549db199ff7" style="width: 100.0%; height: 100.0%;">         <div style='font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; width: 280px;'>             <div style='background: linear-gradient(135deg, #44FF4422 0%, #44FF4444 100%);                          padding: 15px; margin: -10px -10px 10px -10px; border-radius: 5px 5px 0 0;'>                 <h3 style='color: #44FF44; margin: 0; font-size: 18px;'>                     <i class='fa fa-campground'></i> Bighorn Canyon, MT                 </h3>             </div>             <div style='padding: 0 5px;'>                 <p style='margin: 5px 0;'><b>📅 Day 9:</b> 17-May</p>                 <p style='margin: 5px 0;'><b>🏨 Nights:</b> 1</p>                 <p style='margin: 5px 0; color: #2E86AB;'><b>🚗 Drive from previous:</b> 3.0 hours</p>                 <p style='margin: 5px 0; font-size: 0.9em;'><b>📝 Notes:</b> Indian campground, book whenever</p>             </div>         </div>         </div>`)[0];
+                popup_b3d754f94cf721f5ede9d682f574d897.setContent(html_2f256b9ca877017ac5461549db199ff7);
+            
+        
+
+        marker_c5dc1d9e8959198eca7af4497d2bce47.bindPopup(popup_b3d754f94cf721f5ede9d682f574d897)
+        ;
+
+        
+    
+    
+            marker_c5dc1d9e8959198eca7af4497d2bce47.bindTooltip(
+                `<div>
+                     <b>Bighorn Canyon, MT</b><br>Day 9: 17-May
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_c5dc1d9e8959198eca7af4497d2bce47.setIcon(icon_71603c7ae104d3498d547135e3590811);
+            
+    
+            var marker_a3e87989212eec0b7764177364dc00de = L.marker(
+                [44.428, -110.5885],
+                {
+}
+            ).addTo(feature_group_c4169f11e2c0f4aef7e0c52866c35687);
+        
+    
+            var icon_0cc952619b25b5e5924dc9d80ea9a8c7 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "campground",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_77260b694c006de4d60de1c8cb52548b = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_70983ccff67832c417593409eb9fb24e = $(`<div id="html_70983ccff67832c417593409eb9fb24e" style="width: 100.0%; height: 100.0%;">         <div style='font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; width: 280px;'>             <div style='background: linear-gradient(135deg, #44FF4422 0%, #44FF4444 100%);                          padding: 15px; margin: -10px -10px 10px -10px; border-radius: 5px 5px 0 0;'>                 <h3 style='color: #44FF44; margin: 0; font-size: 18px;'>                     <i class='fa fa-campground'></i> Yellowstone NP, WY                 </h3>             </div>             <div style='padding: 0 5px;'>                 <p style='margin: 5px 0;'><b>📅 Day 10:</b> 18-May</p>                 <p style='margin: 5px 0;'><b>🏨 Nights:</b> 3</p>                 <p style='margin: 5px 0; color: #2E86AB;'><b>🚗 Drive from previous:</b> 5.0 hours</p>                 <p style='margin: 5px 0; font-size: 0.9em;'><b>📝 Notes:</b> Madison campground, book soon</p>             </div>         </div>         </div>`)[0];
+                popup_77260b694c006de4d60de1c8cb52548b.setContent(html_70983ccff67832c417593409eb9fb24e);
+            
+        
+
+        marker_a3e87989212eec0b7764177364dc00de.bindPopup(popup_77260b694c006de4d60de1c8cb52548b)
+        ;
+
+        
+    
+    
+            marker_a3e87989212eec0b7764177364dc00de.bindTooltip(
+                `<div>
+                     <b>Yellowstone NP, WY</b><br>Day 10: 18-May
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_a3e87989212eec0b7764177364dc00de.setIcon(icon_0cc952619b25b5e5924dc9d80ea9a8c7);
+            
+    
+            var marker_1acd532c642cd16d70e795df8c48ede8 = L.marker(
+                [43.7904, -110.6818],
+                {
+}
+            ).addTo(feature_group_c4169f11e2c0f4aef7e0c52866c35687);
+        
+    
+            var icon_0f3f91404f4f6424fa28d8ffa9853ad1 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "campground",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_c33c56ffb67459fb2b2c077713d2688c = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_50d5d975c926ac194c513a73be35ad32 = $(`<div id="html_50d5d975c926ac194c513a73be35ad32" style="width: 100.0%; height: 100.0%;">         <div style='font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; width: 280px;'>             <div style='background: linear-gradient(135deg, #44FF4422 0%, #44FF4444 100%);                          padding: 15px; margin: -10px -10px 10px -10px; border-radius: 5px 5px 0 0;'>                 <h3 style='color: #44FF44; margin: 0; font-size: 18px;'>                     <i class='fa fa-campground'></i> Grand Teton NP, WY                 </h3>             </div>             <div style='padding: 0 5px;'>                 <p style='margin: 5px 0;'><b>📅 Day 11:</b> 21-May</p>                 <p style='margin: 5px 0;'><b>🏨 Nights:</b> 2</p>                 <p style='margin: 5px 0; color: #2E86AB;'><b>🚗 Drive from previous:</b> 0.5 hours</p>                 <p style='margin: 5px 0; font-size: 0.9em;'><b>📝 Notes:</b> Colter bay campground, Nov 21st 10am opens for May 21</p>             </div>         </div>         </div>`)[0];
+                popup_c33c56ffb67459fb2b2c077713d2688c.setContent(html_50d5d975c926ac194c513a73be35ad32);
+            
+        
+
+        marker_1acd532c642cd16d70e795df8c48ede8.bindPopup(popup_c33c56ffb67459fb2b2c077713d2688c)
+        ;
+
+        
+    
+    
+            marker_1acd532c642cd16d70e795df8c48ede8.bindTooltip(
+                `<div>
+                     <b>Grand Teton NP, WY</b><br>Day 11: 21-May
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_1acd532c642cd16d70e795df8c48ede8.setIcon(icon_0f3f91404f4f6424fa28d8ffa9853ad1);
+            
+    
+            var marker_e70f94589999fe79716d09980522bdef = L.marker(
+                [48.7596, -113.787],
+                {
+}
+            ).addTo(feature_group_c4169f11e2c0f4aef7e0c52866c35687);
+        
+    
+            var icon_0086b406a8ac7c035090a53df21d9695 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "campground",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_eae67a05cbe4f7c34fd4ae7832c088d6 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_c1efc0298e3a38c25187fe788bffee07 = $(`<div id="html_c1efc0298e3a38c25187fe788bffee07" style="width: 100.0%; height: 100.0%;">         <div style='font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; width: 280px;'>             <div style='background: linear-gradient(135deg, #44FF4422 0%, #44FF4444 100%);                          padding: 15px; margin: -10px -10px 10px -10px; border-radius: 5px 5px 0 0;'>                 <h3 style='color: #44FF44; margin: 0; font-size: 18px;'>                     <i class='fa fa-campground'></i> Glacier NP, MT                 </h3>             </div>             <div style='padding: 0 5px;'>                 <p style='margin: 5px 0;'><b>📅 Day 12:</b> 23-May</p>                 <p style='margin: 5px 0;'><b>🏨 Nights:</b> 3</p>                 <p style='margin: 5px 0; color: #2E86AB;'><b>🚗 Drive from previous:</b> 6.0 hours</p>                 <p style='margin: 5px 0; font-size: 0.9em;'><b>📝 Notes:</b> Many glacier if open</p>             </div>         </div>         </div>`)[0];
+                popup_eae67a05cbe4f7c34fd4ae7832c088d6.setContent(html_c1efc0298e3a38c25187fe788bffee07);
+            
+        
+
+        marker_e70f94589999fe79716d09980522bdef.bindPopup(popup_eae67a05cbe4f7c34fd4ae7832c088d6)
+        ;
+
+        
+    
+    
+            marker_e70f94589999fe79716d09980522bdef.bindTooltip(
+                `<div>
+                     <b>Glacier NP, MT</b><br>Day 12: 23-May
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_e70f94589999fe79716d09980522bdef.setIcon(icon_0086b406a8ac7c035090a53df21d9695);
+            
+    
+            var marker_9370cfcd29443ceacf9441ab374ee4e9 = L.marker(
+                [51.1784, -115.5708],
+                {
+}
+            ).addTo(feature_group_c4169f11e2c0f4aef7e0c52866c35687);
+        
+    
+            var icon_4f8bf433a6a5641a873357b91e51fc79 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "campground",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d17d5e26f871fcf2443abbbe52affbb3 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_3178eaa22fab3f09d58853a70e824838 = $(`<div id="html_3178eaa22fab3f09d58853a70e824838" style="width: 100.0%; height: 100.0%;">         <div style='font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; width: 280px;'>             <div style='background: linear-gradient(135deg, #44FF4422 0%, #44FF4444 100%);                          padding: 15px; margin: -10px -10px 10px -10px; border-radius: 5px 5px 0 0;'>                 <h3 style='color: #44FF44; margin: 0; font-size: 18px;'>                     <i class='fa fa-campground'></i> Banff, Alberta                 </h3>             </div>             <div style='padding: 0 5px;'>                 <p style='margin: 5px 0;'><b>📅 Day 13:</b> 26-May</p>                 <p style='margin: 5px 0;'><b>🏨 Nights:</b> 3</p>                 <p style='margin: 5px 0; color: #2E86AB;'><b>🚗 Drive from previous:</b> 5.5 hours</p>                 <p style='margin: 5px 0; font-size: 0.9em;'><b>📝 Notes:</b> Two Jack Lakeside, reservable January</p>             </div>         </div>         </div>`)[0];
+                popup_d17d5e26f871fcf2443abbbe52affbb3.setContent(html_3178eaa22fab3f09d58853a70e824838);
+            
+        
+
+        marker_9370cfcd29443ceacf9441ab374ee4e9.bindPopup(popup_d17d5e26f871fcf2443abbbe52affbb3)
+        ;
+
+        
+    
+    
+            marker_9370cfcd29443ceacf9441ab374ee4e9.bindTooltip(
+                `<div>
+                     <b>Banff, Alberta</b><br>Day 13: 26-May
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_9370cfcd29443ceacf9441ab374ee4e9.setIcon(icon_4f8bf433a6a5641a873357b91e51fc79);
+            
+    
+            var marker_b15f2fa26e45559dd94c857f69c894e0 = L.marker(
+                [48.55, -109.6841],
+                {
+}
+            ).addTo(feature_group_c4169f11e2c0f4aef7e0c52866c35687);
+        
+    
+            var icon_c77eeab1081da21e065d4720951ceb5a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "bed",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_14fdcc7854f9e6b4a10e45127ae31ba7 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_ea28b4b398e29e288edb8d332b737396 = $(`<div id="html_ea28b4b398e29e288edb8d332b737396" style="width: 100.0%; height: 100.0%;">         <div style='font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; width: 280px;'>             <div style='background: linear-gradient(135deg, #4444FF22 0%, #4444FF44 100%);                          padding: 15px; margin: -10px -10px 10px -10px; border-radius: 5px 5px 0 0;'>                 <h3 style='color: #4444FF; margin: 0; font-size: 18px;'>                     <i class='fa fa-bed'></i> Havre, MT                 </h3>             </div>             <div style='padding: 0 5px;'>                 <p style='margin: 5px 0;'><b>📅 Day 14:</b> 29-May</p>                 <p style='margin: 5px 0;'><b>🏨 Nights:</b> 1</p>                 <p style='margin: 5px 0; color: #2E86AB;'><b>🚗 Drive from previous:</b> 7.0 hours</p>                              </div>         </div>         </div>`)[0];
+                popup_14fdcc7854f9e6b4a10e45127ae31ba7.setContent(html_ea28b4b398e29e288edb8d332b737396);
+            
+        
+
+        marker_b15f2fa26e45559dd94c857f69c894e0.bindPopup(popup_14fdcc7854f9e6b4a10e45127ae31ba7)
+        ;
+
+        
+    
+    
+            marker_b15f2fa26e45559dd94c857f69c894e0.bindTooltip(
+                `<div>
+                     <b>Havre, MT</b><br>Day 14: 29-May
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_b15f2fa26e45559dd94c857f69c894e0.setIcon(icon_c77eeab1081da21e065d4720951ceb5a);
+            
+    
+            var marker_5ac9b045e7e075b45444faf7d3561a90 = L.marker(
+                [46.979, -103.5387],
+                {
+}
+            ).addTo(feature_group_c4169f11e2c0f4aef7e0c52866c35687);
+        
+    
+            var icon_84040dfe3e3e9a5e6b98923f65ffe0ee = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "campground",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_91f0060d77215abbe1342f3741b8aa3f = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_75fb10281c0545cee9dc115cc7282d2f = $(`<div id="html_75fb10281c0545cee9dc115cc7282d2f" style="width: 100.0%; height: 100.0%;">         <div style='font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; width: 280px;'>             <div style='background: linear-gradient(135deg, #44FF4422 0%, #44FF4444 100%);                          padding: 15px; margin: -10px -10px 10px -10px; border-radius: 5px 5px 0 0;'>                 <h3 style='color: #44FF44; margin: 0; font-size: 18px;'>                     <i class='fa fa-campground'></i> Teddy Roosevelt NP, ND                 </h3>             </div>             <div style='padding: 0 5px;'>                 <p style='margin: 5px 0;'><b>📅 Day 15:</b> 30-May</p>                 <p style='margin: 5px 0;'><b>🏨 Nights:</b> 1</p>                 <p style='margin: 5px 0; color: #2E86AB;'><b>🚗 Drive from previous:</b> 5.5 hours</p>                              </div>         </div>         </div>`)[0];
+                popup_91f0060d77215abbe1342f3741b8aa3f.setContent(html_75fb10281c0545cee9dc115cc7282d2f);
+            
+        
+
+        marker_5ac9b045e7e075b45444faf7d3561a90.bindPopup(popup_91f0060d77215abbe1342f3741b8aa3f)
+        ;
+
+        
+    
+    
+            marker_5ac9b045e7e075b45444faf7d3561a90.bindTooltip(
+                `<div>
+                     <b>Teddy Roosevelt NP, ND</b><br>Day 15: 30-May
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_5ac9b045e7e075b45444faf7d3561a90.setIcon(icon_84040dfe3e3e9a5e6b98923f65ffe0ee);
+            
+    
+            var marker_1fe0e997c6eb2cce5186d5981309197b = L.marker(
+                [44.9778, -93.265],
+                {
+}
+            ).addTo(feature_group_c4169f11e2c0f4aef7e0c52866c35687);
+        
+    
+            var icon_779555dfaf6443e99c93566c3cc81bbf = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "bed",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_af78dacccd8e7459cdb74fb158ed2344 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_b780710fa3517f2c92d909cf2629fdd0 = $(`<div id="html_b780710fa3517f2c92d909cf2629fdd0" style="width: 100.0%; height: 100.0%;">         <div style='font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; width: 280px;'>             <div style='background: linear-gradient(135deg, #4444FF22 0%, #4444FF44 100%);                          padding: 15px; margin: -10px -10px 10px -10px; border-radius: 5px 5px 0 0;'>                 <h3 style='color: #4444FF; margin: 0; font-size: 18px;'>                     <i class='fa fa-bed'></i> Minneapolis, MN                 </h3>             </div>             <div style='padding: 0 5px;'>                 <p style='margin: 5px 0;'><b>📅 Day 16:</b> 31-May</p>                 <p style='margin: 5px 0;'><b>🏨 Nights:</b> 1</p>                 <p style='margin: 5px 0; color: #2E86AB;'><b>🚗 Drive from previous:</b> 8.0 hours</p>                              </div>         </div>         </div>`)[0];
+                popup_af78dacccd8e7459cdb74fb158ed2344.setContent(html_b780710fa3517f2c92d909cf2629fdd0);
+            
+        
+
+        marker_1fe0e997c6eb2cce5186d5981309197b.bindPopup(popup_af78dacccd8e7459cdb74fb158ed2344)
+        ;
+
+        
+    
+    
+            marker_1fe0e997c6eb2cce5186d5981309197b.bindTooltip(
+                `<div>
+                     <b>Minneapolis, MN</b><br>Day 16: 31-May
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_1fe0e997c6eb2cce5186d5981309197b.setIcon(icon_779555dfaf6443e99c93566c3cc81bbf);
+            
+    
+            var marker_0b6e5e1d547d651d625bd2c3993e6540 = L.marker(
+                [42.3086, -83.4821],
+                {
+}
+            ).addTo(feature_group_c4169f11e2c0f4aef7e0c52866c35687);
+        
+    
+            var icon_d16dad115498df99ec7b208989889e0f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkred",
+  "iconColor": "white",
+  "icon": "flag-checkered",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_61dffd24d41fb68126d4c428f1451ff6 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_18ab15b5c803255663b4353152121b2f = $(`<div id="html_18ab15b5c803255663b4353152121b2f" style="width: 100.0%; height: 100.0%;">         <div style='font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; width: 280px;'>             <div style='background: linear-gradient(135deg, #99000022 0%, #99000044 100%);                          padding: 15px; margin: -10px -10px 10px -10px; border-radius: 5px 5px 0 0;'>                 <h3 style='color: #990000; margin: 0; font-size: 18px;'>                     <i class='fa fa-flag-checkered'></i> Canton, MI                 </h3>             </div>             <div style='padding: 0 5px;'>                 <p style='margin: 5px 0;'><b>📅 Day 17:</b> 1-Jun</p>                 <p style='margin: 5px 0;'><b>🏨 Nights:</b> Day visit</p>                 <p style='margin: 5px 0; color: #2E86AB;'><b>🚗 Drive from previous:</b> 10.0 hours</p>                              </div>         </div>         </div>`)[0];
+                popup_61dffd24d41fb68126d4c428f1451ff6.setContent(html_18ab15b5c803255663b4353152121b2f);
+            
+        
+
+        marker_0b6e5e1d547d651d625bd2c3993e6540.bindPopup(popup_61dffd24d41fb68126d4c428f1451ff6)
+        ;
+
+        
+    
+    
+            marker_0b6e5e1d547d651d625bd2c3993e6540.bindTooltip(
+                `<div>
+                     <b>Canton, MI</b><br>Day 17: 1-Jun
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_0b6e5e1d547d651d625bd2c3993e6540.setIcon(icon_d16dad115498df99ec7b208989889e0f);
+            
+    
+            feature_group_c4169f11e2c0f4aef7e0c52866c35687.addTo(map_ace3c4a6267506f1b229090335c89032);
+        
+    
+            var tile_layer_8c0408bd7161f80b45319ad7fff658c3 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {"attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors", "detect_retina": false, "max_native_zoom": 19, "max_zoom": 19, "min_zoom": 0, "no_wrap": false, "opacity": 1, "subdomains": "abc", "tms": false}
+            );
+            var mini_map_90328b56dfd92ed5068befbf3fc0900f = new L.Control.MiniMap(
+                tile_layer_8c0408bd7161f80b45319ad7fff658c3,
+                {
+  "position": "bottomright",
+  "width": 200,
+  "height": 150,
+  "collapsedWidth": 25,
+  "collapsedHeight": 25,
+  "zoomLevelOffset": -4,
+  "centerFixed": false,
+  "zoomAnimation": false,
+  "toggleDisplay": true,
+  "autoToggleDisplay": false,
+  "minimized": false,
+}
+            );
+            map_ace3c4a6267506f1b229090335c89032.addControl(mini_map_90328b56dfd92ed5068befbf3fc0900f);
+        
+    
+            L.control.fullscreen(
+                {
+  "position": "topright",
+  "title": "Fullscreen",
+  "titleCancel": "Exit fullscreen",
+  "forceSeparateButton": false,
+}
+            ).addTo(map_ace3c4a6267506f1b229090335c89032);
+        
+    
+            var options = {
+              position: "topleft",
+              draw: {"circle": false, "circlemarker": false, "marker": true, "polygon": false, "polyline": {"allowIntersection": false}, "rectangle": false},
+              edit: {},
+            }
+                // FeatureGroup is to store editable layers.
+                var drawnItems_draw_control_76572313c25c4f7948aac22b7a5b62d9 =
+                    new L.featureGroup().addTo(
+                        map_ace3c4a6267506f1b229090335c89032
+                    );
+
+            options.edit.featureGroup = drawnItems_draw_control_76572313c25c4f7948aac22b7a5b62d9;
+            var draw_control_76572313c25c4f7948aac22b7a5b62d9 = new L.Control.Draw(
+                options
+            ).addTo( map_ace3c4a6267506f1b229090335c89032 );
+            map_ace3c4a6267506f1b229090335c89032.on(L.Draw.Event.CREATED, function(e) {
+                var layer = e.layer,
+                    type = e.layerType;
+                var coords = JSON.stringify(layer.toGeoJSON());
+                layer.on('click', function() {
+                    alert(coords);
+                    console.log(coords);
+                });
+                drawnItems_draw_control_76572313c25c4f7948aac22b7a5b62d9.addLayer(layer);
+            });
+            map_ace3c4a6267506f1b229090335c89032.on('draw:created', function(e) {
+                drawnItems_draw_control_76572313c25c4f7948aac22b7a5b62d9.addLayer(e.layer);
+            });
+
+            
+            document.getElementById('export').onclick = function(e) {
+                var data = drawnItems_draw_control_76572313c25c4f7948aac22b7a5b62d9.toGeoJSON();
+                var convertedData = 'text/json;charset=utf-8,'
+                    + encodeURIComponent(JSON.stringify(data));
+                document.getElementById('export').setAttribute(
+                    'href', 'data:' + convertedData
+                );
+                document.getElementById('export').setAttribute(
+                    'download', "data.geojson"
+                );
+            }
+            
+        
+    
+            var measure_control_5a884157f76ae1a9de52dea3edd3b87d = new L.Control.Measure(
+                {
+  "position": "topleft",
+  "primaryLengthUnit": "miles",
+  "secondaryLengthUnit": "kilometers",
+  "primaryAreaUnit": "sqmeters",
+  "secondaryAreaUnit": "acres",
+});
+            map_ace3c4a6267506f1b229090335c89032.addControl(measure_control_5a884157f76ae1a9de52dea3edd3b87d);
+
+            // Workaround for using this plugin with Leaflet>=1.8.0
+            // https://github.com/ljagis/leaflet-measure/issues/171
+            L.Control.Measure.include({
+                _setCaptureMarkerIcon: function () {
+                    // disable autopan
+                    this._captureMarker.options.autoPanOnFocus = false;
+                    // default function
+                    this._captureMarker.setIcon(
+                        L.divIcon({
+                            iconSize: this._map.getSize().multiplyBy(2)
+                        })
+                    );
+                },
+            });
+
+        
+    
+            var layer_control_4d5159d443f73baa32f96cf2ed88a349_layers = {
+                base_layers : {
+                    "Road Map" : tile_layer_65d3e0c1bc2947e098c65d6e67dbbc50,
+                    "Satellite" : tile_layer_da9ade6c56f4693a2e363b879ab4a222,
+                },
+                overlays :  {
+                    "\ud83d\udccd Route" : feature_group_a3363c87ef235953510e6869bc8d13c6,
+                    "\ud83c\udfd5\ufe0f Stops" : feature_group_c4169f11e2c0f4aef7e0c52866c35687,
+                },
+            };
+            let layer_control_4d5159d443f73baa32f96cf2ed88a349 = L.control.layers(
+                layer_control_4d5159d443f73baa32f96cf2ed88a349_layers.base_layers,
+                layer_control_4d5159d443f73baa32f96cf2ed88a349_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_ace3c4a6267506f1b229090335c89032);
+
+        
+</script>
+</html>
